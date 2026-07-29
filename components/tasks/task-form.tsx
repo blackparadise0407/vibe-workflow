@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { Button } from "@/components/ui";
 import type { Priority } from "@/types/app-state";
 
 export type TaskFormValues = {
@@ -84,9 +85,9 @@ export function TaskForm({ onSubmit }: TaskFormProps) {
           onChange={(event) => setValues((current) => ({ ...current, plannedDate: event.target.value }))}
         />
       </label>
-      <button type="submit" disabled={isSubmitting || values.title.trim().length === 0}>
+      <Button className="button-primary" type="submit" disabled={isSubmitting || values.title.trim().length === 0}>
         {isSubmitting ? "Adding…" : "Add task"}
-      </button>
+      </Button>
     </form>
   );
 }

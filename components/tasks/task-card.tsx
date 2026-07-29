@@ -2,6 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 import type { Priority, Task } from "@/types/app-state";
+import { Badge, Button } from "@/components/ui";
 import type { TaskFormValues } from "./task-form";
 
 type TaskCardProps = {
@@ -60,10 +61,10 @@ export function TaskCard({ task, onComplete, onDelete, onRestore, onUpdate }: Ta
             value={values.plannedDate}
             onChange={(event) => setValues((current) => ({ ...current, plannedDate: event.target.value }))}
           />
-          <button type="submit">Save</button>
-          <button type="button" onClick={() => setIsEditing(false)}>
+          <Button className="button-primary" type="submit">Save</Button>
+          <Button type="button" onClick={() => setIsEditing(false)}>
             Cancel
-          </button>
+          </Button>
         </form>
       </li>
     );
@@ -71,29 +72,31 @@ export function TaskCard({ task, onComplete, onDelete, onRestore, onUpdate }: Ta
 
   return (
     <li className="task-card">
-      <div>
+      <div className="task-card__body">
         <strong>{task.title}</strong>
-        <span>Priority: {task.priority}</span>
-        {task.category ? <span>Category: {task.category}</span> : null}
-        {task.dueDate ? <span>Due: {task.dueDate}</span> : null}
-        {task.plannedDate ? <span>Planned: {task.plannedDate}</span> : null}
+        <div className="task-card__meta">
+          <Badge className={`badge-${task.priority}`}>{task.priority}</Badge>
+          {task.category ? <Badge>{task.category}</Badge> : null}
+          {task.dueDate ? <Badge>Due {task.dueDate}</Badge> : null}
+          {task.plannedDate ? <Badge>Planned {task.plannedDate}</Badge> : null}
+        </div>
       </div>
       <div className="task-card__actions">
-        <button type="button" onClick={() => setIsEditing(true)}>
+        <Button type="button" onClick={() => setIsEditing(true)}>
           Edit
-        </button>
+        </Button>
         {task.completedAt ? (
-          <button type="button" onClick={() => onRestore(task.id)}>
+          <Button type="button" onClick={() => onRestore(task.id)}>
             Restore
-          </button>
+          </Button>
         ) : (
-          <button type="button" onClick={() => onComplete(task.id)}>
+          <Button className="button-primary" type="button" onClick={() => onComplete(task.id)}>
             Complete
-          </button>
+          </Button>
         )}
-        <button type="button" onClick={() => onDelete(task.id)}>
+        <Button className="button-danger" type="button" onClick={() => onDelete(task.id)}>
           Delete
-        </button>
+        </Button>
       </div>
     </li>
   );

@@ -59,11 +59,15 @@ export default function TasksPage() {
 
   return (
     <main className="tasks-page">
-      <a href="/">← Home</a>
-      <h1>Tasks</h1>
-      <p>Capture work, add priority and dates, and keep the backlog trustworthy.</p>
+      <div className="page-header">
+        <div>
+          <span className="eyebrow">Trusted backlog</span>
+          <h1>Tasks</h1>
+          <p>Capture work, add priority and dates, and keep the backlog trustworthy.</p>
+        </div>
+      </div>
       <TaskForm onSubmit={createTask} />
-      {error ? <p role="alert">{error}</p> : null}
+      {error ? <p className="alert" role="alert">{error}</p> : null}
       {!state || !taskGroups ? (
         <p>Loading tasks…</p>
       ) : (
